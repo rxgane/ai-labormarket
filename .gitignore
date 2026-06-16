@@ -1,0 +1,45 @@
+# OS
+.DS_Store
+**/.DS_Store
+
+# Large public datasets — not redistributed here (provenance in sources.md).
+# Small derived inputs needed to rebuild the Fact 3 figure are force-added back.
+data/
+
+# Third-party copyrighted source papers — do not redistribute
+2510.04374v1.pdf
+2510.04374v1.txt
+2511.15080v1.pdf
+2602.20946v2.pdf
+2603.29121v1.pdf
+CanariesintheCoalMine_Nov25.pdf
+science.adj0998.pdf
+w32487.pdf
+w32487.txt
+w32487_layout.txt
+canaries.txt
+canaries_plain.txt
+Strategic Management Journal*.pdf
+
+# Deprecated / superseded artifacts
+paper/archive/
+figure1_flip_timeline.png
+paper/figure1_flip_timeline.png
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Internal orchestration scripts and superseded fragments
+paper/wf_*.js
+paper/model_data_draft.*
+paper/figure2_pilot.png

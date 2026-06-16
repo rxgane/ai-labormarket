@@ -1,0 +1,245 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,setspace}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{assumption}{Assumption}
+\onehalfspacing
+\title{The Checking Ratio:\\ Verification Costs and the Entry-Level Hypothesis of AI\thanks{Preliminary draft, June 2026. All data are public; replication scripts reproduce every number. Comments welcome.}}
+\author{Ram Ganeshan\\ \small Raymond A.\ Mason School of Business, William \& Mary}
+\date{June 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+\noindent Artificial intelligence can now generate professional work cheaply, yet firms have been slow to replace workers with it. I argue that the binding constraint is not whether AI can produce the work but whether a person can cheaply confirm that it is correct. I summarize this with a single quantity, the \emph{checking ratio}: the time it takes to verify one AI output relative to the time it takes to do the task. A task moves to AI only when the technology becomes reliable enough to clear this checking cost, weighted by the wage of whoever does the checking. Three implications follow. Wages do not, in general, drop out of the decision: when a senior worker must check a junior's output, the price of the checker matters. Verification places a ceiling on the savings from automation that no further improvement in AI can lift, and for some tasks that ceiling makes automation not worthwhile at any level of capability. And because firms assign to juniors precisely the work that seniors can cheaply check, entry-level tasks are the most exposed to verified substitution---though only when the cost of checking does not rise too steeply with seniority. The same logic governs autonomous AI agents, which relocate verification rather than remove it. Using a public benchmark of expert work, I calibrate the average checking ratio at roughly one-quarter and show that existing public data are consistent with this account but cannot identify the task-by-task checking ratios on which it ultimately rests. Aggregate young-worker employment has in fact continued to grow, and the modest relative softening that exists cannot, in survey data, be attributed specifically to AI. This is a theory-and-calibration paper, not an estimate of AI's causal effect on employment: its contributions are a missing primitive, an aggregate calibration of its average value, and a precise statement of what must be measured next---the distribution of checking ratios across tasks.
+\medskip
+
+\noindent\textbf{Keywords:} artificial intelligence; automation; verification; inspection; task-based models; entry-level labor
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Two facts about artificial intelligence sit uneasily together. Frontier models now produce real professional deliverables---memos, analyses, code---roughly a hundred times faster and cheaper than experts, and at expert-comparable quality much of the time \citep{gdpval2025}. Yet adoption is shallow (U.S.\ firms spend on the order of two cents per payroll dollar on AI) and displacement is, so far, hard to find in aggregate data. If generation is so cheap, why is substitution so uneven?
+
+This paper's answer is that existing measures price a different object than the one that governs substitution. Standard ``AI exposure'' measures ask whether AI \emph{can perform} a task \citep{feltenrajseamans2021,eloundou2024,webb2020}. The economically decisive question is whether a human can \emph{cheaply verify} that AI performed it correctly. AI does not reliably know when it is wrong, so the honest cost of delegating a task to AI includes a human checking its output and redoing failures. Generation cost is collapsing toward zero; the cost of \emph{trust}---human verification time---is not. The binding constraint on substitution is therefore verification, and its price is a measurable object I call the checking ratio.
+
+I make four contributions. First, I introduce the checking ratio $\rho = s/t$ as a missing primitive in task-based models of AI and labor (Section~\ref{sec:model}). Second, I derive a transparent adoption rule and three implications---a knife-edge wage-neutrality result, a hard cap on savings that can turn negative, and a \emph{conditional} entry-level ladder---and I show that agentic AI operates inside, not outside, this framework (Section~\ref{sec:agentic}). Third, I use public data, principally the GDPval benchmark, to calibrate the average checking ratio and to map exactly which model primitives public data can and cannot identify (Sections~\ref{sec:data}--\ref{sec:ladder}). Fourth, I assess the evidence honestly (Section~\ref{sec:evidence}): firm-level studies are consistent with the mechanism, but my own public-data tests do not identify it---young-worker employment has grown, and the relative softening that exists does not robustly track AI exposure once standard confounds are controlled.
+
+This paper does not estimate the task-level distribution of AI substitution. It identifies the missing state variable, the cost of checking; derives the adoption rule; calibrates the aggregate checking burden using GDPval; and shows how U.S.\ labor-market statistics motivate the entry-level implication without claiming causal identification. I estimate neither flip dates nor an out-of-sample validation; the cross-task distribution of $\rho$ is the statistic this paper argues should be measured next.
+
+\section{Related Literature}\label{sec:related}
+
+\subsection{Task-based automation and cost-effective substitution}
+Task-based models \citep{zeira1998,autorlevymurnane2003,acemoglurestrepo2018,acemoglurestrepo2019} allocate a continuum of tasks between labor and capital and treat automation as the expansion of the capital set, with routine, codifiable tasks displaced first \citep{autorlevymurnane2003}. Applied to AI, this apparatus asks what \emph{share} of exposed tasks is cost-effective to automate. \citet{acemoglu2025} obtains deliberately modest aggregate effects by multiplying an exposure share by a cost-effective fraction calibrated from a computer-vision estimate \citep{svanberg2024} and extrapolated economy-wide. \citet{li2026} endogenize it through the convex cost of buying AI accuracy and the complexity of the task. I open the same black box from a different margin: cost-effectiveness turns on the human time required to \emph{check} AI output. The distinction from \citet{li2026} is sharp---there the firm purchases reliability at a convex cost; here reliability arrives from frontier models on a public trend and the firm pays a human \emph{verification} cost, so the binding friction is appraisal, not accuracy procurement.
+
+\subsection{AI exposure, applicability, and use}
+A second literature measures whether AI capabilities overlap with occupational tasks: patent-based exposure \citep{webb2020}, ability-based exposure \citep{feltenrajseamans2021}, and rubric-based LLM exposure \citep{eloundou2024}. These are valuable measures of technical \emph{applicability}, and they are explicit that they are not measures of substitution; the dimension that converts applicability into a substitution decision is the cost of verification, accountability, and failure. Observed-use data \citep{handa2025aei,appel2025aei} improve on capability by recording what people actually do with AI, but interaction \emph{mode} is not labor substitution. The gap cuts both ways: a highly exposed task need not be cheaply substitutable if checking it means redoing it, while a lower-status task can automate early if its output is trivial to inspect. The checking ratio is the bridge from exposure to substitution---a complement to these indices that supplies the dimension, verification cost, which they do not, by their own framing, address.
+
+\subsection{Workplace AI experiments and productivity evidence}
+Field experiments establish that AI \emph{assistance} raises productivity, often most for less-experienced workers, but heterogeneously and with quality at stake---in writing \citep{noyzhang2023}, software \citep{peng2023}, and customer support \citep{brynjolfssonliraymond2025}. \citet{dellacqua2023} sharpen the caveat with the ``jagged frontier'': AI helps \emph{inside} its capability frontier and can degrade work \emph{outside} it. That boundary is exactly where verification becomes economic---a firm must know whether a task lies inside the frontier before it can \emph{substitute} AI for the worker rather than merely \emph{assist} the worker. These studies estimate the treatment effect of assistance; I ask the prior question of when assistance becomes substitution, and locate the answer in the cost of confirming the output.
+
+\subsection{Verification, judgment, and oversight}
+The closest theoretical family treats human judgment as the complement to machine prediction. \citet{agrawalgansgoldfarb2019} separate prediction (cheapened by AI) from judgment (human); my $s$ and $L$ are the operational price of that judgment. \citet{catalini2026} argue that at the \emph{macro} scale scalable verification capacity---not intelligence---is the binding constraint on AGI value, and flag an apprenticeship-collapse dynamic. This paper is the micro-operational counterpart: for each task, verification enters the adoption threshold through $s/t$, yielding a task-level cost rule and a measurable statistic rather than aggregate growth futures. The framing is old in operations: classical inspection-allocation and cost-of-quality models \citep{juran1951,lindsaybishop1964,raz1986} study an unreliable process, the appraisal cost of checking it, and the failure cost of escaped defects. AI adoption maps onto that problem---generation is the unreliable process, human review is appraisal, downstream error is external failure---and the checking ratio is its appraisal-to-production time ratio.
+
+\subsection{Entry-level labor, apprenticeship, and skill formation}
+Emerging evidence concentrates AI's labor-market footprint among young workers in exposed, automating occupations: \citet{brynjolfsson2025canaries} (ADP payroll, firm fixed effects) and \citet{hosseini2025} (``seniority-biased technological change,'' résumé and posting data). Existing explanations emphasize exposure, routineness, or automating-versus-augmenting use. I add a mechanism that runs through organizational design: junior task bundles consist disproportionately of work seniors can cheaply check---low-$\rho$ work---because cheap checkability is what makes a task delegable in the first place. The very property that makes a task suitable for \emph{apprenticeship} makes it suitable for \emph{verified AI substitution}. The public-data facts I report (Section~\ref{sec:evidence}) are consistent with this channel but do not identify it; I treat them as motivation for the firm-level tests these papers exemplify, not as proof.
+
+\subsection{Summary}
+Across these literatures, the step that converts capability into substitution is the firm's decision to accept output without rework. Exposure measures ask whether AI can perform a task; productivity experiments estimate how much AI assistance helps; employment studies document where adjustment may already be underway. These literatures do not price the human time required to verify AI output, and the checking ratio supplies that price. It situates AI substitution within the economics of inspection, which helps account for why adoption is uneven, why a high-exposure task need not be automated first, and why entry-level work is a plausible first margin of displacement.
+
+\section{Model}\label{sec:model}
+
+A job is a finite bundle of tasks; I analyze one task and aggregate in Section~\ref{sec:ladder}. Primitives: $t$ (human time to do the task), $s$ (human time to verify one AI output to the quality bar), $\rho\equiv s/t$ (the \textbf{checking ratio}), $w$ (performer wage), $w_v$ (verifier wage), $c$ (AI compute per attempt), $r$ (probability an AI output clears the bar), $L$ (expected loss from an unchecked failure); a fixed integration cost $\phi$ enters deployment but stands outside the per-task comparison below. Three modes:
+\begin{align*}
+K_0 = w\,t, \qquad K_1 = \frac{c+w_v s}{r}, \qquad K_2 = c+(1-r)L,
+\end{align*}
+human; AI-generate/human-verify/retry; autonomous AI. $K_1$ follows since each round costs a generation plus a verification and the expected number of rounds is $1/r$.
+
+\begin{proposition}[Flip rule]\label{prop:flip}
+$K_1<K_0 \iff r > \dfrac{w_v}{w}\rho + \dfrac{c}{wt}.$
+\end{proposition}
+\begin{proof} $(c+w_v s)/r<wt \iff r>(c+w_v s)/(wt)=(w_v/w)(s/t)+c/(wt)$.\end{proof}
+
+\noindent The rule reads substitution as a contest between a technological trend---reliability $r$---and an organizational price---the verifier-weighted checking ratio $(w_v/w)\rho$. Automation is thus a property of a task paired with the cost of confirming it: the same deliverable crosses earlier in a firm that can check it cheaply and later where checking is dear, which places the automation margin inside the firm's hierarchy as much as in the wider labor market.
+
+\begin{proposition}[Threshold dispersion can generate S-shaped adoption]\label{prop:diffusion}
+Let the task-level thresholds $r^*_i=(w_v/w)\rho_i+c_i/(w_i t_i)$ have cumulative distribution $F$ across tasks, weighted by each task's share of work. At a common reliability $r$, the share of work automated is $S(r)=F(r)$, which is nondecreasing in $r$. \emph{If $F$ admits a single-peaked (unimodal) density}, then $S$ is S-shaped, with its inflection at the modal threshold; and if reliability rises smoothly over time, $r(t)$, then $A(t)=F\big(r(t)\big)$ inherits that shape. The asymptote is $1-\Pr\!\big[(w_v/w)\rho_i+c_i/(w_it_i)>1\big]$, strictly below one whenever a positive mass of tasks is never cost-effective to automate while verified.
+\end{proposition}
+
+\noindent The result is conditional, not mechanical. The per-task rule is a threshold, and its economy-wide counterpart is the cumulative of that threshold over the task distribution, so heterogeneous verification costs \emph{can} produce the familiar S-shaped diffusion curve with no appeal to information spread or network effects---but only under a dispersion assumption on $F$. The S-shape requires a single-peaked threshold density; a bimodal or sharply skewed $F$ need not deliver it. I do not estimate $F$, so I treat the diffusion shape as an implication available under a standard distributional assumption, not as a fact established here. Two features would carry economic content if $F$ were measured (Section~\ref{sec:data}): the slope at the inflection would index how tightly tasks cluster around the modal checking ratio, and the asymptote would fall short of unity by the mass of tasks with $(w_v/w)\rho_i>1$.
+
+\begin{proposition}[Wage-neutrality is a knife-edge]\label{prop:wage}
+If $w_v=w$ and $c\to0$ the threshold is $r>\rho$: timing depends only on $(r,\rho)$ and the wage level cancels. For $w_v\neq w$ the verifier-to-performer ratio $w_v/w$ enters and does not cancel.
+\end{proposition}
+
+\begin{proposition}[Verification cap]\label{prop:cap}
+$1-K_1/K_0 = 1-\tfrac{1}{r}\!\big(\tfrac{w_v}{w}\rho+\tfrac{c}{wt}\big)\to 1-\tfrac{w_v}{w}\rho$ as $r\to1,c\to0$. If $(w_v/w)\rho>1$ the cap is negative: verification alone exceeds the cost of doing the task, so it is never cost-effective to automate while verified.
+\end{proposition}
+
+\noindent The cap is a structural ceiling on the gains from automation: the saving on a task is bounded by its production share net of appraisal, so work whose output is nearly as costly to confirm as to produce yields little even at perfect reliability. The mechanism is Baumol's cost disease in a new guise---an activity resists cost reduction because confirming it still consumes scarce human time, even as producing it falls toward free.
+
+\begin{proposition}[Verify vs.\ autonomous]\label{prop:inspect}
+$K_1\le K_2 \iff L\ge \big[c(1-r)+w_v s\big]/\big[r(1-r)\big]$, whose right-hand side is U-shaped in $r$, diverging as $r\to0$ and as $r\to1$ with an interior minimum. High-$L$ tasks run verified (reinstating human checking labor); low-$L$ tasks run autonomously even at mediocre reliability.
+\end{proposition}
+
+\section{Agentic AI: Operating in the $K_2$ Region}\label{sec:agentic}
+
+Agentic systems execute multi-step tasks autonomously, calling tools and critiquing their own outputs, and the natural objection is that they make verification moot. They do not. An agent is the autonomous mode $K_2$ with AI performing part of the verification, governed by the same primitives: agents do not remove the checking cost so much as \emph{relocate} it---from inspecting each output toward auditing trajectories, handling exceptions, and designing the system that bounds errors. Formalize a task as $n$ steps with single-step reliability $r_1$ and autonomous reliability $r_n=r_1^{\,n}$ falling in length; the agent self-verifies part of the work and leaves a residual human audit of time $s_h$, with $\rho_a\equiv s_h/t$ and agentic compute $c_a>c$.
+
+\begin{proposition}[Agentic flip rule]\label{prop:agflip}
+The agentic verified mode beats human work iff $r_n > \dfrac{w_v}{w}\rho_a + \dfrac{c_a}{wt}.$
+\end{proposition}
+
+Relative to Proposition~\ref{prop:flip}, agents help when self-verification shrinks the residual audit ($\rho_a<\rho$) but hurt through compounding error ($r_n<r_1$) and higher compute ($c_a>c$); and auditing a long trajectory can itself cost more human time than checking one output, so $\rho_a$ may exceed $\rho$. Compounding tends to bind: $r_n$ falls with length, so agents clear the bar only up to a horizon $\bar n(t)$ that is empirically short but doubling every $\sim$4--7 months \citep{metr2025}.
+
+\begin{proposition}[When agents run unverified]\label{prop:agauto}
+Pure-autonomous operation ($s_h=0$) beats human work iff $c_a+(1-r_n)L<wt$. As in Proposition~\ref{prop:inspect} this requires low $L$; high-$L$ tasks keep a human audit ($s_h>0$) regardless of capability, so residual verification never reaches zero---the micro analog of the macro ``measurability gap'' \citep{catalini2026}.
+\end{proposition}
+
+\section{What Public Data Can Estimate}\label{sec:data}
+
+I do not estimate the task-level distribution of $\rho$. Public data identify some primitives at the aggregate level, proxy others, and leave $\rho_i$-by-task unidentified (Table~\ref{tab:data}).
+
+\begin{table}[htbp]\centering\small
+\caption{Estimability of the model's primitives from public data.}\label{tab:data}
+\begin{tabular}{@{}l p{5.3cm} p{5.1cm}@{}}
+\toprule
+Primitive & Public source & What is identified \\
+\midrule
+$t$ & GDPval expert completion time & aggregate avg ($\approx$404 min) \\
+$s$ & GDPval expert review time & aggregate avg ($\approx$109 min)$^\dagger$ \\
+$\rho=s/t$ & computed & \textbf{aggregate avg only, $\approx$0.24--0.27} \\
+$r$ & GDPval win/tie; METR; Epoch & imperfectly, as a trend \\
+$c$ & API / model-cost data & yes; $\sim$10$\times$/yr decline \\
+$w$ & BLS OEWS & yes, by occupation \\
+$w_v$ & senior/supervisor wages & proxy \\
+$L$ & O*NET Consequence of Error; ORS review & proxy \\
+$\phi$ (integration) & BTOS, Ramp, CFO Survey & proxy / residual \\
+$\rho_i$ \emph{by task} & --- & \textbf{not publicly identified} \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\dagger$ GDPval's review time is measured within a \emph{pairwise} grading protocol---experts compared two candidate deliverables---which is plausibly slower than the single-output check the model prices (accept or rework one deliverable). It therefore bounds the model's $s$ from above, so the true single-output checking ratio may be lower, on the order of $\sim$0.13. It is, moreover, expert grading time on curated benchmark items: a proxy for, not a direct measurement of, workplace verification effort.}
+\end{table}
+
+\paragraph{Calibration.} GDPval is a benchmark, not a census of production: its items are curated, self-contained deliverables graded by experts, so its times and win rates \emph{proxy} the model's primitives rather than measure them structurally. With that caveat, GDPval reports expert completion of 404 min and expert review of 109 min, giving $\rho_{\text{time}}=109/404\approx0.27$ and $\rho_{\text{cost}}=86/361\approx0.24$. These are an \emph{aggregate} checking ratio and an \emph{aggregate} success probability, not task-level parameters; the cross-task dispersion that drives every distributional result above is precisely what the benchmark does not reveal. With $c/(wt)$ negligible, the average task's break-even reliability is $\approx0.25$--$0.30$ when $w_v\approx w$, rising with the verifier-wage ratio. Rather than assign flip dates, I summarize the comparative static as a break-even frontier (Figure~\ref{fig:frontier}): adoption lies above $r=(w_v/w)\rho+c/(wt)$, and the frontier's slope is $w_v/w$. Fitting $r(t)$ to GDPval's win-rate trend places current frontier reliability near $0.5$--$0.7$, so the average task is at or just past break-even when $w_v\approx w$ but several years away when verification is done by workers paid $2$--$3\times$ the performer. I read these as benchmark-calibrated magnitudes, not point estimates.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.74\textwidth]{figure_frontier.png}
+\caption{Break-even frontier. AI-with-verification beats human work \emph{above} each line; slope $=w_v/w$. Shaded band: the average task's $\rho\approx0.24$--$0.27$. The frontier, not a flip date, is what aggregate data identify.}\label{fig:frontier}
+\end{figure}
+
+\paragraph{From the frontier to a diffusion curve.} The frontier in Figure~\ref{fig:frontier} is the per-task threshold; the economy-wide object is its cumulative over the cross-task distribution of checking ratios (Proposition~\ref{prop:diffusion}). Figure~\ref{fig:adoption} plots the resulting share of work automated under an illustrative distribution of $\rho$ (mean $\approx0.33$) and a moderate, illustrative reliability trend anchored to current performance. The shape, not the dating, is the content. The curve is S-shaped---adoption is slow, then rapid as reliability passes the modal checking ratio, then slow again---so, under a single-peaked distribution of checking ratios, verification cost alone can reproduce the familiar diffusion pattern. Its asymptote lies strictly below one whenever some tasks satisfy $(w_v/w)\rho>1$: a tail of work that no level of reliability renders cost-effective to automate while verified. The calendar dates in panel (b) inherit every caveat of the reliability fit and should be read as illustrative.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.95\textwidth]{figure_adoption.png}
+\caption{Aggregate adoption under dispersed verification costs. (a) Share of work automated as reliability $r$ rises, for verifier-to-performer wage ratios $w_v/w\in\{1,1.5,2\}$, under an illustrative cross-task distribution of $\rho$ (Beta, mean $\approx0.33$). (b) The same share over calendar time under a moderate illustrative reliability trend. A higher verifier-wage ratio shifts the curve right and lowers its asymptote, leaving a tail of never-automated tasks. Under a single-peaked distribution of $\rho$ the curve is S-shaped with a sub-unit asymptote; the timing is illustrative.}\label{fig:adoption}
+\end{figure}
+
+\section{The Entry-Level Hypothesis}\label{sec:ladder}
+
+\begin{assumption}[Delegability is verifiability]\label{ass:deleg}
+A task is assigned to a junior worker only if a senior can verify its output cheaply: junior bundles have low $\rho$.
+\end{assumption}
+
+Assumption~\ref{ass:deleg} is the organizational reason entry-level work exists. It implies junior tasks have low $\rho$ \emph{and}, because a senior inspects them, a high verifier ratio $w_v/w$---forces that pull in opposite directions, so the ladder is conditional.
+
+The assumption has deep roots in the economics of organization. In Garicano's \citeyearpar{garicano2000hierarchies} knowledge hierarchy, production workers handle the common, easily resolved problems and escalate only the rarer, harder exceptions to specialists, so the layer to which a task is assigned tracks how routinely and cheaply it can be handled; \citet{garicano2006organization} carry this into equilibrium, with lower-skill agents occupying the routine-production rung. What makes that rung delegable is monitorability: \citet{aghion1997formal} place the principal's ability to oversee a subordinate at the center of whether authority is delegated at all, and \citet{holmstrom1979moral} supplies the incentive-side analog through the informativeness principle: a monitoring signal is valuable precisely insofar as it is informative about the agent's action. Where output is itself an informative signal of correct execution, oversight is cheap---the property that lets a firm accept work without rework. Output verifiability is, more broadly, a first-order determinant of how firms assign and reward work \citep{prendergast1999provision}, and models of internal labor markets place entry-level workers on the bottom rung and promote them as ability is revealed \citep{gibbons1999theory}. The property that makes a task suitable for an apprentice---that a senior can check it cheaply---is the property this model identifies as making it suitable for verified AI substitution. The classic task framework ties the same codifiability to displacement \citep{autorlevymurnane2003}; the step taken here is to make verifiability, rather than routineness as such, the operative margin.
+
+\begin{proposition}[Entry-level ladder]\label{prop:ladder}
+Task $A$ is automated before task $B$ iff $(w_v/w)_A\rho_A<(w_v/w)_B\rho_B$; equivalently, a junior task automates before a senior task iff
+\[ \frac{\rho_J}{\rho_S} \;<\; \frac{(w_v/w)_S}{(w_v/w)_J}, \]
+that is, the junior task's verifiability advantage must exceed its verifier-cost disadvantage.
+\end{proposition}
+
+Numerically, a junior task ($\rho_J=0.15$, $(w_v/w)_J=2.5$) has threshold $0.38$ versus a senior task's ($\rho_S=0.60$, $(w_v/w)_S=1.2$) $0.72$---junior first; but if seniors earned $\sim$5$\times$ juniors the order reverses. By Corollary~\ref{cor:agladder}, agentic AI \emph{accelerates} this: agents enter the autonomous region first where $\rho_a$ and $L$ are low---disproportionately codifiable junior bundles---while residual human verification concentrates on the high-$\rho$, high-$L$ senior tail.
+
+\begin{corollary}[Agents reinforce the ladder]\label{cor:agladder}
+Since agents pass Proposition~\ref{prop:agflip} first for low-$\rho_a$, low-$L$ tasks and, by Proposition~\ref{prop:agauto}, run unverified in the autonomous region precisely where $L$ is low, they advance entry-level automation along the same frontier (Figure~\ref{fig:frontier}), deeper into the $K_2$ region wherever stakes are low and the agent can self-verify.
+\end{corollary}
+
+\section{U.S. Labor-Market Facts Motivating the Model}\label{sec:evidence}
+
+This section presents descriptive facts, not a test. The model's central object, the task-level checking ratio, is not identified in public data, and I make no causal claim. What public statistics can do is document the setting in which the mechanism would operate and record patterns consistent with it. I draw on standard U.S.\ sources---JOLTS \citep{blsjolts}, the CPS \citep{blscps}, CES \citep{blsces}, OEWS \citep{blsoews}, and ORS \citep{blsors}---and organize the facts around the model's predictions.
+
+\paragraph{Fact 1: AI adoption is uneven across sectors.} Figure~\ref{fig:fact1} reports the share of firms reporting AI use by sector. Information, professional and scientific services, and finance lead; accommodation, construction, and transportation trail. I read this dispersion as heterogeneity in integration cost $\phi$, stakes $L$, and task mix across sectors---a statement about the setting in which the mechanism would operate.
+
+\paragraph{Fact 2: hiring adjustment operates through flows.} If AI affected labor demand, adjustment would appear first in hiring flows in exposed industries. Figure~\ref{fig:fact2} plots the JOLTS job-openings rate by industry. Openings rose through 2021--22 and declined thereafter, with information and professional and business services among the more pronounced movements and health care comparatively stable. The figure locates where such adjustment would be visible; it does not attribute the decline to AI, which coincides with broad post-2022 monetary tightening.
+
+\paragraph{Fact 3: young workers are the natural margin.} Figure~\ref{fig:fact3} shows the young-to-prime employment ratio (CPS, occupation $\times$ age) for high- and low-AI-exposure occupations, each normalized to its 2021 mean; occupations are split at the median of the Felten--Raj--Seamans exposure index, and Appendix~\ref{app:fact3} gives the full construction. In high-exposure occupations the twelve-month moving average of the ratio drifts to about $95$\% of its 2021 value by 2025; in low-exposure occupations it stays near its 2021 level (about $98$\%). This modest gap is the descriptive footprint the entry-level implication anticipates. It is a raw cross-occupation comparison, not adjusted for the contemporaneous white-collar hiring slowdown with which it is confounded, and I label it as such; aggregate young-worker employment has in fact grown over the period.
+
+\paragraph{Fact 4: public data miss the key object.} The model turns on the task-level checking ratio $s_i/t_i$, which no public dataset measures. ORS \citep{blsors} (frequency of work review, presence of supervision) and O*NET (consequence of error) proxy the adjacent notions of oversight and stakes, and GDPval supplies an aggregate $s$ and $t$, but the cross-task distribution of $\rho$ is unobserved. Recovering it---through timed verification studies or firm microdata---is the measurement this paper calls for.
+
+\paragraph{What these facts do and do not establish.} Firm-level studies with adopter/non-adopter contrasts \citep{brynjolfsson2025canaries,hosseini2025} report relative declines in junior employment consistent with the mechanism. The public aggregates above are consistent with it as well; more formal cross-occupation specifications, however, do not separate an AI effect from contemporaneous macroeconomic adjustment, and I do not present them as identifying one. I therefore treat these facts as motivation and calibration, and reserve identification for data---firm or worker panels with firm-by-time fixed effects---that can support it.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.66\textwidth]{fact1_adoption.png}
+\caption{Fact 1. Share of firms reporting AI use, by sector (Census BTOS). Adoption is concentrated in information, professional/scientific, and finance.}\label{fig:fact1}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{fact2_jolts.png}
+\caption{Fact 2. JOLTS job-openings rate by industry, 2019--2025 (monthly). Openings peaked in 2021--22 and declined thereafter; the timing coincides with post-2022 monetary tightening and is not attributed to AI.}\label{fig:fact2}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.62\textwidth]{fact3_cps.png}
+\caption{Fact 3. Young-to-prime employment ratio (CPS), high- versus low-AI-exposure occupations (median split on the Felten--Raj--Seamans index), each normalized to its 2021 mean; bold lines are twelve-month moving averages of the raw monthly series (faint). Descriptive; not adjusted for the contemporaneous white-collar hiring slowdown. Construction in Appendix~\ref{app:fact3}.}\label{fig:fact3}
+\end{figure}
+
+\section{Discussion}\label{sec:disc}
+
+\paragraph{Verification as the binding constraint.} The central lesson I draw from the flip rule is that the scarce factor in an economy of capable machines is the labor that confirms what those machines produce. The substitution condition, $r > (w_v/w)\,\rho + c/(wt)$, pairs each task with the cost of trusting its output: capability enters only through $r$, the probability that a draft clears the bar, while the right-hand side is the price of appraisal. As compute cheapens, $c/(wt)$ falls toward zero and the inequality collapses to a comparison between reliability $r$ and the verifier-weighted checking ratio $(w_v/w)\,\rho$. The variable I find economically interesting is the one that stays put as silicon gets cheap: reliability is a technological trend, plausibly rising over time, while the checking ratio is an organizational price, set by how a task is structured and by who is competent to appraise it. When capability becomes abundant, value migrates toward appraisal, and the firms that capture the gains from automation are those that can verify cheaply. The model invites treating verification as if it were a factor of production---scarce, priced by $w_v$ and $\rho$---a framing the cost comparison motivates even as it stops short of modeling a verification market explicitly.
+
+\paragraph{What the propositions say to an economist.} Read closely, the results carry implications worth stating plainly. The flip rule makes substitution an \emph{organizational} price: the wage level cancels only at the knife-edge $w_v=w$, where checker and performer are paid alike, and elsewhere the within-firm ratio $w_v/w$ governs the outcome. A task can thus be automated in one firm and retained in another at identical market wages, because the two arrange the performer--verifier relation differently---which moves the analysis from the labor market into the theory of the firm. The cap describes a structural ceiling: the most a task's cost can fall is $1-(w_v/w)\,\rho$, and where $(w_v/w)\,\rho>1$ that bound turns negative, so confirming the work costs more than performing it and the task stays human at any level of reliability. Because $r$ is absent from the bound, rising capability leaves the ceiling in place. This is Baumol's cost disease in a new guise: tasks with expensive appraisal keep their human performers and bound the economy-wide saving even as the technology grows more capable, consistent with realized productivity gains lagging headline capability---a gap whose dynamics lie outside this static model. The verify-versus-autonomous margin makes accountability a priced input: a human audit survives where the loss $L$ from an unchecked failure is large enough to justify its cost, so certification and the bearing of liability enter as services the verified mode $K_1$ supplies and the autonomous mode $K_2$ forgoes. And aggregate adoption is the cumulative distribution of task-level thresholds, S-shaped with an asymptote below one equal to the mass of capped tasks. Its shape is informative: under the model's mapping a steeper curve corresponds to less dispersed checking costs and a lower asymptote to a larger mass of capped tasks---an interpretation whose use as an estimator would require its own identification argument.
+
+\paragraph{The training tension at the center.} The mode that survives automation, $K_1$, is the one in which a person still checks the machine, and the capacity to check competently is human capital acquired by doing the work first. Here lies what I take to be the central social question the technology raises. The low-$\rho$, cheaply checkable assignments a novice performs to build judgment are, by the delegability-as-verifiability assumption, the entry rungs of the ladder---and these are the tasks verified automation reaches first. The same work that builds judgment is the first the flip rule automates; whether this draws down the future stock of verifiers is a dynamic question the comparative statics raise and leave open. A firm choosing $K_1$ on a junior task internalizes the wage it saves and the compute and checking it pays; the future judgment that performing the task would have built accrues to the worker and to later employers, leaving the training firm to bear the cost while others reap the return. This is the familiar general-training wedge of Becker and the apprenticeship literature, operating here through a new channel---the composition of which tasks automate first: automation supplies the firm a cheap substitute for the junior's output while raising its later demand for the senior judgment that such output produces. Each firm economizes correctly, and the pipeline of future verifiers may thin---a candidate externality in expertise formation, of the same family as the long-recognized underinvestment in general training, whose presence an explicit welfare model would be needed to confirm.
+
+\paragraph{What this points to, and whether expertise shields.} Were wages endogenized and the training channel modeled dynamically, the framework would point to a rising return to experience as a hypothesis to test. The mechanism is visible already in the comparative statics: as $r$ climbs across tasks the threshold sweeps upward through the $\rho$ distribution, clearing the junior rungs first wherever the senior verifier is cheap enough to preserve the ordering (Proposition~\ref{prop:ladder}), while high-$\rho$, high-$L$ senior tasks stay human. A higher $w_v$ in turn lifts the bar a task must clear (the knife-edge of Proposition~\ref{prop:wage}), which would slow further substitution; whether this settles into a self-reinforcing loop depends on wage and training dynamics outside the present model. Deep domain expertise does shield its holder: on the static margin, comparative advantage pushes experts toward the verification residual furthest from the threshold. The shield is a produced asset, though, and its production technology is the entry-level doing that automation reaches earliest---so domain knowledge protects the incumbent expert while raising the price of admission for the cohort behind. Whether higher premiums re-fund apprenticeship, or a coordination failure leaves a missing generation of verifiers, is a question the framework raises for empirical work to settle, using firm-level and worker-panel evidence on who is still being trained.
+
+\paragraph{Skills and human capital.} The composition of valuable human capital shifts from production to appraisal. It helps to separate two faculties that job descriptions fuse: \emph{production} skills generate the first draft---the brief, the model, the diagnosis, the block of code---while \emph{appraisal} skills frame the problem so an answer is well posed, judge whether a candidate clears the bar, estimate the loss $L$ from an error that slips through, and bear the consequences when one does. The flip rule moves production to the machine where $r$ is high and $\rho$ low; appraisal is the residual it leaves, and the cap marks where appraisal is itself costly enough that the human-capital rents concentrate. The lesson for training is concrete. Curricula built to maximize production throughput educate for the step now migrating to the machine; curricula that build appraisal cultivate the residual---problem framing, calibration of when an output is good enough, estimation of error costs, and the judgment to own a consequence. Domain knowledge keeps its value with its purpose shifted, since verifying an answer typically demands a finer model of a field than producing a plausible one. The agentic extension carries the lesson one level up: as agents chain steps, appraisal relocates to auditing trajectories, handling exceptions, and designing the systems within which agents act.
+
+\paragraph{Firms, workers, and policy.} For firms, the result reframes the automation decision as an investment in cheap, competent appraisal, together with a choice about how much junior production to retain for the human capital it builds. For workers, it argues for investing early in appraisal and domain depth, which command the residual rents and the experience premium. For policy, the training externality is the natural target: where private apprenticeship under-provides expertise, instruments that subsidize the formation of verifiers---or reward firms for retaining trainable junior work---address an externality of the same family as the long-recognized underinvestment in general training. A complementary priority is measurement: the task-level checking ratio is a statistic the statistical agencies have yet to collect and arguably should, since it would let the transition be seen as it arrives.
+
+\paragraph{Limitations and tempo.} The framework prices a single thing well: the cost of trusting a machine's output, task by task. It abstracts from much that a richer treatment would carry---task complementarities and the re-bundling of work, the response of $r$ to how heavily a task is used, the strategic pricing of compute, and the equilibrium formation of the wages $w$ and $w_v$ that I take as given. The training tension appears here as a comparative-statics signature; turning it into a fully dynamic accumulation problem is the natural next step. On tempo, the model counsels patience about aggregates alongside attention to composition: even as capability advances quickly, realized productivity is governed by the slower-moving distribution of checking costs and by how fast institutions can rebuild the ladder that produces those who check. The transition's pace will be read, in the end, off the economy's verification costs---the slower-moving distribution that governs realized output once capability is abundant.
+
+\section{Conclusion}\label{sec:conc}
+
+AI substitutes for labor when output is cheap to verify, not merely cheap to generate. The checking ratio $\rho$ is the missing primitive: it sets the adoption threshold, caps the savings, and---through the organizational link between delegation and verifiability---predicts that entry-level work is automated first, conditional on the cost of its verifier. Agentic AI operates inside this logic, not outside it. Public data let me calibrate the average checking burden and rule out a simple ``AI is displacing juniors now'' reading of the aggregate, but they do not identify the task-level distribution of $\rho$. That distribution is the statistic worth measuring next; the paper's contribution is to define it, to bound it with the available data, and to indicate why it is central to the question.
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+I write $K_0=wt$ (human), $K_1=(c+w_v s)/r$ (AI with human verification and retry on failure), and $K_2=c+(1-r)L$ (autonomous AI, expected liability $L$ on the failure share $1-r$). Throughout, $\rho=s/t$ and $r\in(0,1]$.
+
+\paragraph{Proposition~\ref{prop:flip} (flip rule).} Proven in the text: $K_1<K_0 \iff (c+w_v s)/r < wt \iff r>(w_v/w)\rho+c/(wt)$, dividing by $wt$ and using $\rho=s/t$.
+
+\paragraph{Proposition~\ref{prop:diffusion} (diffusion).} A task adopts when $r>r^\ast$, where $r^\ast=(w_v/w)\rho+c/(wt)$ is its threshold. Aggregate adoption is $A=\Pr(r^\ast<r)=F(r)$, the threshold CDF $F$ of the proposition evaluated at the prevailing $r$; it is nondecreasing in $r$ by definition of a CDF. With $c/(wt)$ negligible, $r^\ast=(w_v/w)\rho$, so $A=\Pr(\rho<r\,w/w_v)=F_\rho(r\,w/w_v)$ for $F_\rho$ the CDF of $\rho$. A single-peaked density gives one inflection point, and composing with a logistic $r(t)$ yields an S-shaped $A(t)$.
+
+\paragraph{Proposition~\ref{prop:wage} (wage-neutrality is a knife-edge).} In Proposition~\ref{prop:flip} the wage $w$ enters only through $w_v/w$ and $c/(wt)$. Setting $w_v=w$ and letting $c/(wt)\to0$ gives $r>\rho$, independent of $w$. For any $w_v\neq w$ the ratio $w_v/w\neq1$ remains in the threshold, so the level of pay re-enters; wage-neutrality holds only on the measure-zero set $w_v=w$.
+
+\paragraph{Proposition~\ref{prop:cap} (verification cap).} Savings are $1-K_1/K_0=1-\tfrac{1}{r}\!\left[(w_v/w)\rho+c/(wt)\right]$, increasing in $r$ and decreasing in $c$. Over $r\le1$ and $c\ge0$ the supremum is attained as $r\to1$, $c\to0$, giving $\overline{\text{savings}}=1-(w_v/w)\rho$. This is negative iff $(w_v/w)\rho>1$, i.e.\ verification by a costlier checker can make AI-with-verification dominated at every reliability---the never-automate region.
+
+\paragraph{Proposition~\ref{prop:inspect} (verify vs.\ autonomous).} $K_1\le K_2 \iff (c+w_v s)/r-c\le(1-r)L \iff [c(1-r)+w_v s]/r\le(1-r)L$, hence verification is preferred iff $L\ge \dfrac{c(1-r)+w_v s}{r(1-r)}$. The right side is convex in $r$ on $(0,1)$, diverging as $r\to0$ or $r\to1$, so an interior reliability minimizes the liability threshold above which firms stop inspecting.
+
+\paragraph{Proposition~\ref{prop:agflip} (agentic flip rule).} Identical to Proposition~\ref{prop:flip} after relabeling: per-task reliability $r$ becomes the chained reliability $r_n$, human review time $s$ becomes $s_h$ (so $\rho\to\rho_a=s_h/t$), and marginal cost $c$ becomes the compute cost $c_a$. Thus AI-with-audit beats human work iff $r_n>(w_v/w)\rho_a+c_a/(wt)$.
+
+\paragraph{Proposition~\ref{prop:agauto} (when agents run unverified).} Firms forgo verification when $K_2<K_0$, i.e.\ $c_a+(1-r_n)L<wt$, which rearranges to $L<(wt-c_a)/(1-r_n)$: autonomy requires either high chained reliability $r_n$, low stakes $L$, or low compute cost $c_a$.
+
+\paragraph{Proposition~\ref{prop:ladder} (entry-level ladder).} Task $A$ crosses before task $B$ iff its threshold is lower, $(w_v/w)_A\rho_A+c_A/(w_At_A)<(w_v/w)_B\rho_B+c_B/(w_Bt_B)$. With compute negligible this is $(w_v/w)_A\rho_A<(w_v/w)_B\rho_B$. For a junior task $J$ and senior task $S$, junior-first ($J$ before $S$) holds iff $\rho_J/\rho_S<(w_v/w)_S/(w_v/w)_J$: the junior rung automates first only when its verification discount is large enough to offset any premium paid to senior verifiers. \qed
+
+\section{Fact 3: Data and Construction}\label{app:fact3}
+
+Figure~\ref{fig:fact3} is built from the Current Population Survey (CPS) Basic Monthly public-use files, January 2021 through December 2025; October 2025 is absent (the monthly file was not collected during the federal shutdown), leaving 59 monthly files. Within each month I keep employed persons---labor-force status \texttt{PEMLR}$\in\{1,2\}$---who report a valid detailed occupation, and weight by the composited final person weight \texttt{PWCMPWGT}. ``Young'' is ages 22--27 and ``prime'' is ages 35--54.
+
+Occupations are the 2018 Census occupation codes (\texttt{PTIO1OCD}), which the CPS used without revision across 2021--2025, so no within-window harmonization is required. I map each Census code to a Standard Occupational Classification (SOC) code with the Census Bureau's 2018 occupation-to-SOC crosswalk, and the SOC code to the Felten--Raj--Seamans AI Occupational Exposure index \citep{feltenrajseamans2021}; where a Census code maps to several SOC codes I use the mean exposure across them. About $64\%$ of detailed occupations receive an exposure value; the rest drop from the split.
+
+I divide occupations at the median exposure of the matched occupations (occupation-level, unweighted; median $\approx0.07$): ``high-exposure'' occupations lie above it, ``low-exposure'' at or below. For each exposure group and month I sum weighted employment of young and of prime-age workers and form their ratio; I then normalize each group's series to its own 2021 calendar-year mean ($=100$). On this construction the high-exposure ratio averages about $95\%$ of its 2021 value during 2025, while the low-exposure ratio stays near its 2021 level (about $98\%$); the figure plots twelve-month moving averages of the volatile monthly series.
+
+Three limits are worth stating. The series is a raw cross-occupation comparison, not adjusted for the contemporaneous white-collar hiring slowdown with which it is confounded. The exposure split covers about two-thirds of detailed occupations. And the cut (median split) and the normalization base (2021 mean) are analyst choices: the qualitative pattern---high-exposure below low-exposure by 2025---is not sensitive to them, but the exact levels are. The script \texttt{fact3\_build.py} reproduces the figure and these numbers.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
